@@ -85,7 +85,7 @@
     .ss-section { height: 300vh; position: relative; }
     .ss-sticky { position: sticky; top: 0; height: 100vh; }
     .ss-layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-    .ss-layer img { width: 300px; height: 400px; object-fit: cover; clip-path: inset(100% 0 0 0); transition: clip-path .6s cubic-bezier(.7,0,.2,1); }
+    .ss-layer img { height: min(400px, 90%); width: auto; aspect-ratio: 3 / 4; object-fit: cover; clip-path: inset(100% 0 0 0); transition: clip-path .6s cubic-bezier(.7,0,.2,1); }
     .ss-layer.show img { clip-path: inset(0 0 0 0); }
     .ss-animate { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
     .ss-animate.in { opacity: 1; transform: none; }
@@ -106,7 +106,7 @@
 
     /* ---------- Footer ---------- */
     .fg-bg { background: linear-gradient(180deg, #efe5d6 0%, #f0a487 24%, #e3261c 50%, #9e150e 72%, #2a1512 90%, #1b1716 100%); }
-    .fg-word { font-size: clamp(90px, 21vw, 320px); line-height: .9; letter-spacing: -.02em; color: rgba(239,229,214,.3); backdrop-filter: blur(2px); }
+    .fg-word { font-size: clamp(52px, 14vw, 260px); line-height: .9; letter-spacing: -.02em; color: rgba(239,229,214,.3); backdrop-filter: blur(2px); }
 
     /* ---------- Cursor personalizado ---------- */
     #cursor { position: fixed; width: 14px; height: 14px; border-radius: 50%; background: var(--color-accent); pointer-events: none; z-index: 100; transform: translate(-50%, -50%); mix-blend-mode: multiply; transition: width .15s, height .15s; }
@@ -496,10 +496,8 @@
   const header = document.querySelector('.site-header');
   function updateHeader() {
     const heroH = document.querySelector('.hero').offsetHeight;
-    const footer = document.getElementById('contacto').getBoundingClientRect();
-    const creador = document.getElementById('creador').getBoundingClientRect();
-    const onDark = scrollY < heroH - 40 || (footer.top < 40) || (creador.top < 40 && creador.bottom > 120 && creador.top > -200);
-    header.classList.toggle('is-dark', !onDark || footer.top < 40);
+    const onRed = scrollY < heroH - 40;
+    header.classList.toggle('is-dark', !onRed);
   }
 
   /* ===================== BANDADA (boids) ===================== */
